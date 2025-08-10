@@ -1,0 +1,16 @@
+{
+    "name": "React Supabase Boilerplate",
+    "short_name": "React Supa",
+    "description": "A modern React application with Supabase backend",
+    "start_url": "/",
+    "display": "standalone",
+    "background_color": "#ffffff",
+    "theme_color": "#6a3ce2",
+    "icons": [
+        {
+            "src": "/favicon.ico",
+            "sizes": "64x64 32x32 24x24 16x16",
+            "type": "image/x-icon"
+        }
+    ]
+}

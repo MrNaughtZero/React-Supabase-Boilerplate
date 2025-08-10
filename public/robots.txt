@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# Sitemap location (uncomment and update when you have one)
+# Sitemap: https://yourdomain.com/sitemap.xml
