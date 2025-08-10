@@ -1,0 +1,254 @@
+@import '@styles/global/variables.scss';
+@import '@styles/global/mixins.scss';
+
+.data-table {
+    background-color: $white;
+    border-radius: $radiusLg;
+    box-shadow: $shadow;
+    overflow: hidden;
+
+    &__container {
+        overflow-x: auto;
+    }
+
+    &__table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+    &__header {
+        background-color: $white;
+
+        th {
+            padding: 12px 24px;
+            text-align: left;
+            font-size: 12px;
+            font-weight: 500;
+            color: $black;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            cursor: pointer;
+            transition: background-color $transitionFast;
+            border-bottom: 1px solid $gray300;
+
+            &:hover {
+                background-color: $gray200;
+            }
+
+            .header-content {
+                display: flex;
+                align-items: center;
+                gap: 4px;
+
+                .sort-icon {
+                    width: 16px;
+                    height: 16px;
+                    color: $gray500;
+
+                    &--active {
+                        color: $gray700;
+                    }
+                }
+            }
+        }
+    }
+
+    &__body {
+        background-color: $white;
+
+        tr {
+            transition: background-color $transitionFast;
+            border-bottom: 1px solid $gray200;
+
+            &:hover {
+                background-color: $gray100;
+            }
+
+            &:last-child {
+                border-bottom: none;
+            }
+        }
+    }
+
+    &__row--clickable {
+        cursor: pointer;
+
+        &:hover {
+            background-color: $gray200 !important;
+        }
+
+        td {
+            padding: 16px 24px;
+            white-space: nowrap;
+            font-size: 14px;
+            color: $gray900;
+        }
+    }
+
+    &__user-info {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+
+        &-avatar {
+            flex-shrink: 0;
+            width: 32px;
+            height: 32px;
+            border-radius: $radius;
+            background-color: $gray200;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            span {
+                font-size: 12px;
+                font-weight: 500;
+                color: $gray600;
+            }
+        }
+
+        &-details {
+            .name {
+                font-size: 14px;
+                font-weight: 500;
+                color: $gray900;
+                margin-bottom: 2px;
+            }
+
+            .email {
+                font-size: 14px;
+                color: $gray500;
+            }
+        }
+    }
+
+    &__role-badge {
+        display: inline-flex;
+        align-items: center;
+        padding: 4px 10px;
+        border-radius: 12px;
+        font-size: 12px;
+        font-weight: 500;
+        text-transform: uppercase;
+        background-color: $accentColor;
+        color: $primaryColor;
+    }
+
+    &__date {
+        font-size: 14px;
+        color: $gray900;
+    }
+
+    &__pagination {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 20px 24px;
+        border-top: 1px solid $gray200;
+        background-color: $white;
+
+        @include medium-mobile-screen() {
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+        }
+
+        &-info {
+            font-size: 13px;
+            color: $gray600;
+            font-weight: 500;
+        }
+
+        &-controls {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        &-btn {
+            padding: 10px 18px;
+            border: 1px solid $gray300;
+            background-color: $white;
+            color: $gray700;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            min-width: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+
+            &:hover:not(:disabled) {
+                background-color: $gray100;
+                border-color: $primaryColor;
+                color: $primaryColor;
+                transform: translateY(-1px);
+                box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            }
+
+            &:active:not(:disabled) {
+                transform: translateY(0);
+                box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
+            }
+
+            &:disabled {
+                opacity: 0.4;
+                cursor: not-allowed;
+                background-color: $gray100;
+                color: $gray400;
+                border-color: $gray200;
+            }
+        }
+
+        &-pages {
+            display: flex;
+            gap: 6px;
+        }
+
+        &-page {
+            padding: 6px 14px;
+            border: 1px solid $gray300;
+            background-color: $white;
+            color: $gray700;
+            border-radius: $radiusSm;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            min-width: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            &:hover:not(.data-table__pagination-page--active) {
+                background-color: $gray100;
+                border-color: $primaryColor;
+                color: $primaryColor;
+                transform: translateY(-1px);
+                box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            }
+
+            &:active:not(.data-table__pagination-page--active) {
+                transform: translateY(0);
+                box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
+            }
+
+            &--active {
+                background-color: $black;
+                color: $white;
+                border-color: $black;
+                box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+                transform: translateY(-1px);
+
+                &:hover {
+                    background-color: darken($black, 5%);
+                    border-color: darken($black, 5%);
+                    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+                }
+            }
+        }
+    }
+}

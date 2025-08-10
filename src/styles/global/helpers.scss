@@ -1,0 +1,21 @@
+.no-scroll {
+    height: 100%;
+    overflow: hidden;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.disabled {
+    pointer-events: none !important;
+}
+
+.fit-content {
+    width: fit-content;
+}
+
+.full-dimensions {
+    width: 100%;
+    height: 100%;
+}

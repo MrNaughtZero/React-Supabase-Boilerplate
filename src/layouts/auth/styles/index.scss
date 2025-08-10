@@ -1,0 +1,75 @@
+@import '@styles/global/mixins.scss';
+@import '@styles/global/variables.scss';
+
+.auth-login {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-left: auto;
+    margin-right: auto;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    gap: 30px;
+    min-height: 100vh;
+    padding-top: 20px;
+    padding-bottom: 20px;
+
+    &__header {
+        text-align: center;
+    }
+
+    &__content {
+        background-color: white;
+        border-radius: $radius;
+        padding: 32px;
+        max-width: 500px;
+        width: 100%;
+        box-shadow: $shadowSm;
+        display: flex;
+        flex-direction: column;
+
+        @include medium-mobile-screen() {
+            max-width: 90% !important;
+        }
+
+        @include medium-mobile-screen() {
+            padding: 30px 25px;
+        }
+
+        h1 {
+            text-align: center;
+            color: $black;
+            font-size: 24px;
+        }
+
+        p {
+            text-align: center;
+            color: $bodyText;
+            font-size: 14px;
+            font-weight: 400;
+            margin-bottom: 24px;
+        }
+    }
+
+    &__signup {
+        text-align: center;
+        color: $bodyText;
+        font-size: 14px;
+        font-weight: 400;
+        margin-top: -10px;
+    }
+
+    &__footer {
+        text-align: center;
+        color: $bodyText;
+        font-size: 12px;
+        font-weight: 400;
+        margin-top: 20px;
+
+        @media screen and (min-height: 590px) {
+            position: absolute;
+            bottom: 10px;
+        }
+    }
+}

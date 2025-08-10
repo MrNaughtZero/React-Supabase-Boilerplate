@@ -1,0 +1,160 @@
+@import '@styles/global/variables.scss';
+@import '@styles/global/mixins.scss';
+
+.mobile-navigation {
+    border-top: 1px solid $gray200;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    background: $white;
+    width: 100%;
+    padding: 0 16px;
+    box-shadow: $shadow;
+
+    @include tablet-up() {
+        display: none;
+    }
+
+    &__header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        height: 44px;
+        width: 100%;
+        cursor: pointer;
+
+        &__left {
+            display: flex;
+            gap: 10px;
+            position: relative;
+            left: -2px;
+
+            svg {
+                color: $primaryColor;
+            }
+
+            span {
+                font-weight: 500;
+                font-size: 14px;
+                color: $gray800;
+            }
+        }
+
+        &__right {
+            padding-right: 10px;
+
+            svg {
+                position: relative;
+                left: -2px;
+            }
+        }
+    }
+
+    &__content {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100vw;
+        height: 100vh;
+        z-index: 3;
+        background: $white200;
+
+        &__header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 0 16px;
+            background: $white;
+            height: 56px;
+            border-bottom: 1px solid $gray200;
+
+            &__back-button {
+                cursor: pointer;
+
+                svg path {
+                    stroke: $black;
+                }
+            }
+
+            &__active-item {
+                display: flex;
+                align-items: center;
+                gap: 10px;
+
+                svg {
+                    color: $primaryColor;
+                }
+
+                span {
+                    font-weight: 500;
+                    font-size: 14px;
+                }
+            }
+        }
+
+        &__list {
+            padding: 16px;
+
+            &:hover {
+                .mobile-navigation__content__list-menu-item_active:not(:hover) {
+                    background-color: transparent;
+                }
+            }
+
+            &-menu {
+                margin-bottom: 24px;
+
+                &:last-child {
+                    margin-bottom: 0;
+                }
+
+                &-label {
+                    font-weight: 600;
+                    font-size: 12px;
+                    color: $gray700;
+                    margin-bottom: 8px;
+                    padding: 0 10px;
+                }
+
+                &-item {
+                    display: flex;
+                    align-items: center;
+                    gap: 12px;
+                    padding: 12px 8px;
+                    border-radius: 8px;
+                    cursor: pointer;
+                    transition: background-color 0.2s ease;
+
+                    &:hover {
+                        background-color: $gray200;
+                    }
+
+                    &_active {
+                        background-color: $gray200;
+
+                        svg {
+                            color: $primaryColor !important;
+                        }
+
+                        .mobile-navigation__content__list-menu-item-label {
+                            color: $primaryColor;
+                        }
+                    }
+
+                    svg {
+                        color: $gray600;
+                        flex-shrink: 0;
+                    }
+
+                    &-label {
+                        font-weight: 500;
+                        font-size: 14px;
+                        color: $gray800;
+                    }
+                }
+            }
+        }
+    }
+}

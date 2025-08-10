@@ -1,0 +1,14 @@
+@import '@styles/global/variables.scss';
+
+.title {
+    margin-bottom: 24px;
+
+    &__heading {
+        color: $gray900;
+        font-family: $primaryFont;
+        font-size: 24px;
+        font-weight: 600;
+        line-height: 1.4;
+        margin: 0;
+    }
+}

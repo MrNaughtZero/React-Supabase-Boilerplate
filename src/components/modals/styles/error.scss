@@ -1,0 +1,100 @@
+@import '@styles/global/variables.scss';
+@import '@styles/global/mixins.scss';
+
+.error-modal-overlay {
+    background-color: rgba(3, 10, 22, 0.768627451);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1000;
+}
+
+.error-modal-container {
+    background-color: $white;
+    border-radius: 10px;
+    padding: 28px;
+    width: 100%;
+    max-width: 640px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    min-height: 235px;
+    position: relative;
+
+    @include mobile-only() {
+        width: 95%;
+    }
+
+    &:focus-visible {
+        outline: none;
+    }
+
+    &__icon {
+        background-color: $redLight;
+        width: 48px;
+        height: 48px;
+        border-radius: 50%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        margin-bottom: 16px;
+    }
+
+    &__content {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+
+        &__title {
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        &__message {
+            font-size: 14px;
+            font-weight: 400;
+            color: $gray700;
+            text-align: center;
+        }
+    }
+
+    &__actions {
+        margin-top: 24px;
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        width: 100%;
+
+        @include small-mobile-screen() {
+            flex-direction: column;
+        }
+
+        button {
+            white-space: nowrap;
+            flex: 1;
+        }
+    }
+
+    &__close {
+        position: absolute;
+        top: 16px;
+        right: 17px;
+        background-color: transparent;
+        border: none;
+        cursor: pointer;
+        width: 50px;
+        margin-left: auto;
+        width: 100%;
+        display: flex;
+        justify-content: flex-end;
+    }
+}

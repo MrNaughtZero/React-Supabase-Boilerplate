@@ -1,0 +1,220 @@
+@import '@styles/global/variables.scss';
+@import '@styles/global/mixins.scss';
+
+.sidebar {
+    display: flex;
+    flex-direction: column;
+    width: 240px;
+    border-right: 1px solid $gray200;
+    height: calc(100vh - 60px);
+    padding: 10px 0;
+    overflow-x: hidden;
+    transition: $transition;
+
+    @include mobile-only() {
+        width: 100vw !important;
+        border-right: none;
+        background-color: $white100;
+    }
+
+    &__menu {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+        padding: 0 12px;
+
+        &-list {
+            display: flex;
+            flex-direction: column;
+            padding-bottom: 5px;
+            padding-top: 5px;
+
+            &:not(:last-child) {
+                position: relative;
+
+                &::after {
+                    content: '';
+                    display: block;
+                    position: absolute;
+                    left: -10px;
+                    right: 0;
+                    width: 260px;
+                    bottom: -10px;
+                    height: 1px;
+                    background-color: $gray200;
+
+                    @include mobile-only() {
+                        width: 100%;
+                    }
+                }
+            }
+
+            &-item {
+                display: flex;
+                align-items: center;
+                gap: 10px;
+                padding: 8px 10px;
+                cursor: pointer;
+                border-radius: $radius;
+                font-size: 14px;
+                font-weight: 500;
+                transition: background-color 0.2s ease;
+
+                &:hover {
+                    background-color: $gray200;
+                    font-weight: 600;
+                }
+
+                &-label {
+                    color: $gray700;
+                    opacity: 1;
+                    transition: opacity $transitionSlow;
+                    transition: $transition;
+                }
+
+                &_active {
+                    background-color: $gray200;
+                    font-weight: 600;
+
+                    svg {
+                        color: $primaryColor;
+                    }
+                }
+                &_child {
+                    padding-left: 20px;
+                }
+            }
+
+            &:hover {
+                .sidebar__menu-list-item_active:not(:hover) {
+                    background-color: transparent;
+                }
+            }
+        }
+
+        &-children {
+            display: flex;
+            flex-direction: column;
+        }
+    }
+
+    &__menu-list-children {
+        @include mobile-only() {
+            padding-left: 10px;
+        }
+    }
+
+    &__floating-dropdown {
+        background-color: $white;
+        border-radius: $radius;
+        box-shadow: $shadowSm;
+        min-width: 200px;
+        border: 1px solid $gray200;
+
+        &-header {
+            padding: 12px 16px;
+            font-weight: 600;
+            font-size: 14px;
+            border-bottom: 1px solid $gray200;
+            color: $gray700;
+        }
+
+        &-content {
+            padding: 0;
+        }
+
+        &-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 13px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+            color: $gray700;
+            transition: background-color 0.2s ease;
+
+            &:hover {
+                background-color: $gray200;
+            }
+
+            span {
+                color: $gray700;
+            }
+        }
+    }
+}
+
+.sidebar--minimized {
+    width: 70px;
+    padding-top: 15px;
+
+    .sidebar__minimize {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        transform: rotate(180deg);
+        border-radius: $radius;
+        width: 40px;
+        height: 40px;
+        margin: 0 auto;
+        cursor: pointer;
+        transition: $transition;
+
+        @include mobile-only() {
+            display: none;
+        }
+
+        &:hover {
+            background-color: $gray200;
+        }
+    }
+
+    .sidebar__menu-list-item {
+        width: 40px;
+        position: relative;
+        left: 2px;
+        justify-content: center;
+        height: 37px;
+
+        &_child {
+            @include tablet-up() {
+                display: none;
+            }
+        }
+
+        .sidebar__menu-list-item-label {
+            opacity: 0;
+            transition: opacity $transitionFast;
+            width: 0;
+            overflow: hidden;
+        }
+
+        svg {
+            opacity: 1 !important;
+            width: 20px !important;
+            height: 20px !important;
+            flex-shrink: 0;
+            position: relative;
+            left: 4px;
+        }
+
+        @include mobile-only() {
+            width: auto;
+            justify-content: flex-start;
+            padding: 8px 10px;
+            height: auto;
+            left: 0;
+
+            .sidebar__menu-list-item-label {
+                opacity: 1;
+                width: auto;
+                overflow: visible;
+            }
+
+            svg {
+                left: 0;
+            }
+        }
+    }
+}

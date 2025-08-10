@@ -1,0 +1,25 @@
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+
+    .form-actions {
+        button {
+            width: 100%;
+            max-width: 200px;
+            margin-left: auto;
+            padding: 12px 24px;
+            font-weight: 500;
+            animation: fadeInSubmit 0.6s ease-in-out;
+        }
+    }
+}
+
+@keyframes fadeInSubmit {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}

@@ -1,0 +1,22 @@
+{
+    "name": "supabase-edge-functions",
+    "version": "1.0.0",
+    "description": "Supabase Edge Functions with testing setup",
+    "main": "index.js",
+    "scripts": {
+        "test": "deno task test",
+        "test:watch": "deno task test:watch",
+        "test:coverage": "deno task test:coverage"
+    },
+    "keywords": [
+        "supabase",
+        "edge-functions",
+        "deno",
+        "testing"
+    ],
+    "author": "",
+    "license": "MIT",
+    "devDependencies": {
+        "eslint": "^9.0.0"
+    }
+}

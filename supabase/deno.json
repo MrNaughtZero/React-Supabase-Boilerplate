@@ -1,0 +1,13 @@
+{
+    "tasks": {
+        "test": "deno test --allow-all functions/",
+        "test:watch": "deno test --allow-all --watch functions/",
+        "test:coverage": "deno test --allow-all --coverage=coverage functions/"
+    },
+    "imports": {
+        "std/": "https://deno.land/std@0.208.0/"
+    },
+    "compilerOptions": {
+        "lib": ["deno.window"]
+    }
+}

@@ -1,0 +1,56 @@
+@import '@styles/global/variables.scss';
+
+.btn {
+    align-items: center;
+    border: none;
+    border-radius: $radius;
+    display: flex;
+    font-family: $primaryFont;
+    font-size: 14px;
+    font-weight: 500;
+    gap: 5px;
+    justify-content: center;
+    line-height: 1.5;
+    padding: 10px 24px;
+    background-color: $black;
+    color: $white;
+    cursor: pointer;
+    transition: background-color $transitionFast;
+
+    &:hover {
+        opacity: $opacity;
+    }
+
+    &--red {
+        background-color: $red;
+        color: $white;
+
+        &:hover {
+            background-color: $redDark;
+        }
+    }
+
+    &--full-width {
+        width: 100%;
+    }
+
+    &--fit-content {
+        max-width: 200px;
+        width: 100%;
+    }
+
+    &--white {
+        background-color: $white;
+        color: $black;
+        border: 1px solid $gray200;
+
+        &:hover {
+            background-color: $white200;
+        }
+    }
+
+    &--disabled {
+        opacity: 0.75;
+        cursor: not-allowed;
+    }
+}

@@ -1,0 +1,33 @@
+@import '@styles/global/mixins.scss';
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    padding: 2px;
+
+    .alert {
+        margin-top: 20px;
+        margin-bottom: 20px;
+    }
+}
+
+.form-group-inline {
+    display: flex;
+    flex-direction: row;
+    flex-grow: 1;
+    gap: 20px;
+    position: relative;
+    padding: 2px;
+
+    @include medium-mobile-screen() {
+        flex-direction: column;
+    }
+
+    &__item {
+        flex-grow: 1;
+        display: flex;
+        flex-direction: column;
+        padding: 2px;
+    }
+}

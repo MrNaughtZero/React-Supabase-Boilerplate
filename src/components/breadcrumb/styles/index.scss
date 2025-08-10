@@ -1,0 +1,64 @@
+@import '@styles/global/variables.scss';
+@import '@styles/global/mixins.scss';
+
+.breadcrumb {
+    margin-bottom: 5px;
+
+    @include medium-mobile-screen() {
+        margin-bottom: 0px;
+    }
+
+    &__list {
+        align-items: center;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        list-style: none;
+        margin: 0;
+        padding: 0;
+    }
+
+    &__item {
+        align-items: center;
+        display: flex;
+        gap: 6px;
+    }
+
+    &__link {
+        align-items: center;
+        color: $gray600;
+        display: flex;
+        font-family: $primaryFont;
+        font-size: 13px;
+        font-weight: 500;
+        gap: 6px;
+        text-decoration: none;
+        transition: color $transitionFast;
+
+        &:hover {
+            color: $primaryColor;
+        }
+
+        &:focus {
+            color: $primaryColor;
+            outline: 2px solid $primaryColor;
+            outline-offset: 2px;
+            border-radius: $radiusXs;
+        }
+    }
+
+    &__current {
+        align-items: center;
+        color: $gray800;
+        display: flex;
+        font-family: $primaryFont;
+        font-size: 13px;
+        font-weight: 600;
+        gap: 6px;
+    }
+
+    &__separator {
+        color: $gray400;
+        flex-shrink: 0;
+    }
+}

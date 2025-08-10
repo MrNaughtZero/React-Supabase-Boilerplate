@@ -1,0 +1,39 @@
+@import '@styles/global/variables.scss';
+@import '@styles/global/mixins.scss';
+
+.card {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding: 20px;
+    border-radius: $radius;
+    box-shadow: $shadow;
+    width: 100%;
+    background: $white;
+
+    @include mobile-only() {
+        padding: 16px;
+    }
+
+    &__header {
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+        h3 {
+            font-size: 16px;
+        }
+        span {
+            font-size: 14px;
+        }
+    }
+
+    &__body {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+
+        p {
+            font-size: 14px;
+        }
+    }
+}

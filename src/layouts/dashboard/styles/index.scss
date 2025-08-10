@@ -1,0 +1,68 @@
+@import '@styles/global/variables.scss';
+@import '@styles/global/mixins.scss';
+
+.dashboard-layout {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+
+    &__content {
+        display: flex;
+        flex-direction: row;
+        height: calc(100vh - 60px);
+        overflow: hidden;
+
+        &-left {
+            width: 240px;
+            border-right: 1px solid $gray200;
+            transition: left 0.3s ease;
+            height: 100%;
+            overflow: hidden;
+
+            @include mobile-only() {
+                width: 100vw;
+                position: absolute;
+                left: -100vw;
+                z-index: 1000;
+            }
+
+            &--minimized {
+                @include tablet-up() {
+                    width: 70px;
+                }
+            }
+
+            &--mobile-open {
+                @include mobile-only() {
+                    left: 0;
+                }
+            }
+        }
+
+        &-right {
+            margin-left: 240px;
+            width: calc(100% - 240px);
+            height: 100%;
+            overflow-y: auto;
+            padding: 24px;
+            display: flex;
+            justify-content: center;
+            margin: 0 auto;
+
+            @include mobile-only() {
+                width: 100vw !important;
+                margin-left: 0;
+                padding: 16px;
+            }
+
+            &--minimized {
+                width: calc(100% - 70px);
+            }
+
+            &-inner {
+                width: 100%;
+                max-width: 1280px;
+            }
+        }
+    }
+}

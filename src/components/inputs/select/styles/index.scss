@@ -1,0 +1,88 @@
+@import '@styles/global/variables.scss';
+
+.select-label {
+    font-size: 13px;
+    font-weight: 500;
+    color: $bodyText;
+    margin-bottom: 6px;
+}
+
+.select-wrapper {
+    position: relative;
+    outline: none;
+    border-radius: $radiusSm;
+
+    &--focused {
+        outline: 1px solid $gray200;
+        transition: outline 0.6s ease-in;
+        animation: selectOutlineFade 0.6s ease-in forwards;
+    }
+}
+
+.select-container {
+    position: relative;
+
+    .select__control {
+        outline: none !important;
+    }
+
+    .select__menu {
+        margin-top: 4px;
+    }
+
+    .select__option {
+        cursor: pointer;
+        transition: background-color 0.15s ease;
+    }
+
+    .select__single-value {
+        color: $bodyText;
+    }
+
+    .select__multi-value {
+        background-color: $gray100;
+        border-radius: 4px;
+
+        &__label {
+            color: $bodyText;
+            font-size: 14px;
+        }
+
+        &__remove {
+            cursor: pointer;
+        }
+    }
+}
+
+@keyframes selectOutlineFade {
+    0% {
+        outline-color: $gray200;
+    }
+    100% {
+        outline-color: $primaryColor;
+    }
+}
+
+@keyframes outlineFade {
+    0% {
+        outline-color: $gray200;
+    }
+    100% {
+        outline-color: $primaryColor;
+    }
+}
+
+.select-container {
+    .select__option--is-selected {
+        background-color: $black !important;
+    }
+}
+
+.form-error {
+    font-size: 12px !important;
+    margin-bottom: 0 !important;
+    color: $red !important;
+    margin-top: 5px !important;
+    text-align: left !important;
+    margin-bottom: -10px !important;
+}

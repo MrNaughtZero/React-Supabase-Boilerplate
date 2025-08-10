@@ -1,0 +1,18 @@
+.forgot-password {
+    font-size: 12px;
+    position: absolute;
+    right: 0;
+    top: 0;
+}
+
+.resend-email-otp {
+    display: flex;
+    width: 100%;
+    justify-content: center;
+    position: relative;
+    top: 30px;
+
+    p {
+        font-size: 13px;
+    }
+}

@@ -1,0 +1,10 @@
+@import '@styles/global/variables.scss';
+
+.form-error {
+    font-size: 12px !important;
+    margin-bottom: 0 !important;
+    color: $red !important;
+    margin-top: 5px !important;
+    text-align: left !important;
+    margin-bottom: -10px !important;
+}

@@ -1,0 +1,49 @@
+// Fonts
+$primaryFont: 'Inter', sans-serif;
+
+// Colors
+$primaryColor: #6a3ce2;
+$accentColor: #eceafd;
+$bodyText: #3b3b3b;
+$gray100: #f5f7f8;
+$gray200: #e9ecef;
+$gray300: #d8d8d8;
+$gray400: #ced4da;
+$gray500: #b7bbc0;
+$gray600: #999999;
+$gray700: #555d67;
+$gray800: #3c3c3c;
+$gray900: #212529;
+$white: #ffffff;
+$white100: #fafafa;
+$white200: #f5f7f8;
+$black: #121417;
+$red: #d24242;
+$redLight: #fee2e2;
+$redDark: #b91c1c;
+$orangeLight: #fff3cd;
+$orange: #f39c12;
+$green: #4bb543;
+$greenLight: #f0fdf4;
+
+// Transitions
+$transitionSlow: 1000ms;
+$transitionMedium: 500ms;
+$transition: 300ms;
+$transitionFast: 150ms;
+
+// Border Radius
+$radiusXs: 4px;
+$radiusSm: 6px;
+$radius: 8px;
+$radiusLg: 12px;
+$radiusXl: 16px;
+
+// Shadows
+$shadowSm: 0 1px 3px rgba(7, 14, 35, 0.06), 0 2px 8px -1px rgba(7, 14, 35, 0.05);
+$shadow: 0 2px 4px -1px rgba(7, 14, 35, 0.08), 0 1px 6px -1px rgba(7, 14, 35, 0.06);
+$shadowMd: 0 4px 6px -1px rgba(7, 14, 35, 0.1), 0 2px 4px -1px rgba(7, 14, 35, 0.06);
+$shadowLg: 0 10px 15px -3px rgba(7, 14, 35, 0.1), 0 4px 6px -2px rgba(7, 14, 35, 0.05);
+$shadowXl: 0 20px 25px -5px rgba(7, 14, 35, 0.1), 0 8px 10px -6px rgba(7, 14, 35, 0.1);
+
+$opacity: 0.95;

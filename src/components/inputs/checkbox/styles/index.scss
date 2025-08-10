@@ -1,0 +1,103 @@
+@import '@styles/global/variables.scss';
+@import '@styles/global/mixins.scss';
+
+.checkbox-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 12px;
+    position: relative;
+
+    @include small-mobile-screen() {
+        flex-direction: column !important;
+        align-items: flex-start !important;
+        gap: 8px !important;
+    }
+
+    &__label {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        cursor: pointer;
+        font-size: 12px;
+        color: $black;
+        font-weight: 400;
+        user-select: none;
+
+        &.disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+    }
+
+    &__input {
+        position: absolute;
+        opacity: 0;
+        cursor: pointer;
+        height: 0;
+        width: 0;
+
+        &:checked + .checkbox-wrapper__custom {
+            background-color: $primaryColor;
+            border-color: $primaryColor;
+        }
+
+        &:checked + .checkbox-wrapper__custom .checkbox-wrapper__tick {
+            opacity: 1;
+        }
+    }
+
+    &__custom {
+        position: relative;
+        min-width: 18px;
+        min-height: 18px;
+        border: 2px solid $gray200;
+        border-radius: 4px;
+        background-color: $white;
+        transition: all $transition;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-top: 3px;
+        margin-bottom: auto;
+
+        &:hover {
+            border-color: $primaryColor;
+        }
+    }
+
+    &__tick {
+        opacity: 0;
+        transition: opacity $transition;
+        color: $white;
+    }
+
+    &__content {
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+        padding-left: 4px;
+    }
+
+    &__text {
+        font-size: 12px;
+        color: $black;
+        line-height: 1.5;
+
+        a {
+            color: $primaryColor;
+            text-decoration: underline;
+            font-weight: 500;
+
+            &:hover {
+                opacity: $opacity;
+            }
+        }
+    }
+
+    &__error {
+        color: $red;
+        font-size: 12px;
+    }
+}

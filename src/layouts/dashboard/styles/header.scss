@@ -1,0 +1,129 @@
+@import '@styles/global/variables.scss';
+@import '@styles/global/mixins.scss';
+
+.dashboard-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 60px;
+    box-shadow: $shadowSm;
+
+    &__left {
+        width: 240px;
+        padding-left: 24px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+
+        @include mobile-only() {
+            padding-left: 15px;
+        }
+
+        &-bars {
+            cursor: pointer;
+            display: none;
+            @include mobile-only() {
+                display: block;
+                margin-right: 10px;
+            }
+        }
+
+        &-branding {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+            padding-right: 20px;
+            position: relative;
+
+            img {
+                cursor: pointer;
+            }
+
+            &-logo {
+                display: none;
+
+                &--visible {
+                    display: block;
+                }
+            }
+
+            @include mobile-only() {
+                padding-left: 10px;
+                img {
+                    height: 20px;
+                    object-fit: cover;
+                }
+            }
+
+            &::after {
+                content: '';
+                position: absolute;
+                top: 50%;
+                transform: translateY(-50%);
+                right: 0;
+                width: 2px;
+                height: 30px;
+                background-color: $gray200;
+
+                @include mobile-only() {
+                    display: none;
+                }
+            }
+
+            &-minimize-container {
+                height: 30px;
+                width: 30px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                border-radius: $radius;
+                position: relative;
+                right: -5px;
+                transition: $transition;
+
+                @include mobile-only() {
+                    display: none;
+                }
+
+                &:hover {
+                    background-color: $gray300;
+                }
+            }
+
+            &-minimize {
+                cursor: pointer;
+                @include mobile-only() {
+                    display: none;
+                }
+            }
+        }
+    }
+
+    &__right {
+        padding-right: 24px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+
+        @include mobile-only() {
+            padding-right: 15px;
+        }
+    }
+
+    &--minimized {
+        .dashboard-header__left {
+            @include tablet-up() {
+                width: 70px;
+            }
+
+            &-branding {
+                img {
+                    object-fit: cover;
+                }
+            }
+        }
+    }
+}
